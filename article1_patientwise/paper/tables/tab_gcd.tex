@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\caption{SCGR versus GCD under protocol B (PCC, GCN backbone, 30 paired folds). Each refinement is
+compared with the raw GCN of its own implementation; the pre-registered primary test is the
+difference of paired gains.}
+\label{tab:gcd}
+\begin{tabular}{lcc}
+\toprule
+ & SCGR & GCD \\
+\midrule
+Raw GCN AUC (acc.) & 0.889 (80.1) & 0.897 (81.8) \\
+Refined AUC (acc.) & 0.948 (88.0) & 0.890 (79.5) \\
+Gain $\Delta$AUC & +0.058 & -0.007 \\
+Folds with positive gain & 30/30 & 11/30 \\
+$p$ (gain $\neq 0$) & $<$0.001 & 0.659 \\
+\midrule
+\multicolumn{3}{l}{Primary: gain(SCGR) $-$ gain(GCD) $= +0.065$, larger in 29/30 folds, $p = 0.002$} \\
+\bottomrule
+\end{tabular}
+\end{table*}

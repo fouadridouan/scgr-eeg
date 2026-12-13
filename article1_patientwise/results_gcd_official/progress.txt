@@ -1,0 +1,12 @@
+16:13 A seed42 gcd rc=0 80.8 min
+16:17 A seed42 raw rc=0 4.1 min
+16:49 B seed42 gcd rc=0 32.0 min
+16:53 B seed42 raw rc=0 4.4 min
+17:32 B seed1 gcd rc=0 38.8 min
+17:34 B seed1 raw rc=0 1.7 min
+18:04 B seed2 gcd rc=0 30.6 min
+18:06 B seed2 raw rc=0 2.2 min
+18:39 B seed3 gcd rc=0 33.1 min
+18:41 B seed3 raw rc=0 1.8 min
+19:10 B seed4 gcd rc=0 29.0 min
+19:12 B seed4 raw rc=0 1.8 min

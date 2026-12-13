@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering
+\caption{Effect of the validation protocol (PCC graph, seed 42, 6 folds). Mean AUC (accuracy, \%) for
+logistic regression; accuracy of the 1-nearest-neighbour memorisation probe; AUC raw GNN $\rightarrow$
+GNN+SCGR.}
+\label{tab:gradient}
+\begin{tabular}{lccccc}
+\toprule
+Protocol & LogReg & 1-NN acc. & GCN & GIN & GAT \\
+\midrule
+A (random windows) & 0.965 (90.9) & 98.6 & 0.909 $\rightarrow$ 0.988 & 0.938 $\rightarrow$ 0.986 & 0.925 $\rightarrow$ 0.990 \\
+B (seizure-grouped) & 0.939 (87.0) & 87.0 & 0.881 $\rightarrow$ 0.944 & 0.889 $\rightarrow$ 0.953 & 0.897 $\rightarrow$ 0.952 \\
+C (patient-grouped) & 0.857 (73.5) & 68.5 & 0.856 $\rightarrow$ 0.835 & 0.830 $\rightarrow$ 0.828 & 0.865 $\rightarrow$ 0.845 \\
+\bottomrule
+\end{tabular}
+\end{table*}

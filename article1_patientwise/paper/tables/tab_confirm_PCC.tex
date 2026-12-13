@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering
+\caption{Protocol B (seizure-grouped), PCC graph, seeds 42, 1, 2, 3, 4 (30 paired folds). Mean AUC (accuracy, \%).
+$p_{\mathrm{Holm}}$: corrected repeated resampled $t$-test, Holm-adjusted over the three GNNs.
+Logistic regression AUC: 0.940.}
+\label{tab:confirm_pcc}
+\begin{tabular}{lccccccc}
+\toprule
+GNN & Raw & SCGR & $\Delta$AUC & Folds won & $p_{\mathrm{Holm}}$ & $\Delta$AUC vs LogReg & $p_{\mathrm{Holm}}$ \\
+\midrule
+GCN & 0.889 (80.1) & 0.948 (88.0) & +0.058 & 30/30 & $<$0.001 & +0.008 & 0.173 \\
+GIN & 0.904 (82.3) & 0.954 (88.8) & +0.050 & 30/30 & $<$0.001 & +0.014 & 0.008 \\
+GAT & 0.905 (81.7) & 0.952 (88.5) & +0.046 & 30/30 & $<$0.001 & +0.012 & 0.173 \\
+\bottomrule
+\end{tabular}
+\end{table*}

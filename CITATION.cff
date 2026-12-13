@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article below."
+title: "SCGR: Spectral-Contrastive Graph Refinement for EEG seizure detection (code and results)"
+authors:
+  - family-names: Ridouane
+    given-names: Fouad
+    affiliation: "LRIT Laboratory, Faculty of Sciences, Mohammed V University in Rabat"
+  - family-names: Belmajdoub
+    given-names: Hanae
+    affiliation: "LRIT Laboratory, Faculty of Sciences, and FSJES-Souissi, Mohammed V University in Rabat"
+  - family-names: Minaoui
+    given-names: Khalid
+    affiliation: "LRIT Laboratory, Faculty of Sciences, Mohammed V University in Rabat"
+repository-code: "https://github.com/fouadridouan/scgr-eeg"
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: "Spectral-Contrastive Graph Refinement for EEG seizure detection under leakage-free, pre-registered validation"
+  authors:
+    - family-names: Ridouane
+      given-names: Fouad
+    - family-names: Belmajdoub
+      given-names: Hanae
+    - family-names: Minaoui
+      given-names: Khalid
+  journal: "Biomedical Signal Processing and Control"
+  status: submitted

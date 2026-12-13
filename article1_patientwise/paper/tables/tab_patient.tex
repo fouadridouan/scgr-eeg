@@ -1,0 +1,15 @@
+\begin{table*}[t]
+\centering
+\caption{Protocol C (patient-grouped, unseen patients), seed 42, 6 folds. Mean AUC, raw GNN
+$\rightarrow$ GNN+SCGR.}
+\label{tab:patient}
+\begin{tabular}{lcccc}
+\toprule
+Graph & LogReg & GCN & GIN & GAT \\
+\midrule
+PCC & 0.857 & 0.856 $\rightarrow$ 0.835 & 0.830 $\rightarrow$ 0.828 & 0.865 $\rightarrow$ 0.845 \\
+MSC & 0.840 & 0.855 $\rightarrow$ 0.841 & 0.820 $\rightarrow$ 0.832 & 0.866 $\rightarrow$ 0.845 \\
+PLV & 0.859 & 0.865 $\rightarrow$ 0.839 & 0.822 $\rightarrow$ 0.822 & 0.865 $\rightarrow$ 0.827 \\
+\bottomrule
+\end{tabular}
+\end{table*}

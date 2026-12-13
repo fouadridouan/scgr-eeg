@@ -1,0 +1,135 @@
+﻿[check] FULL seed 42 fold 1 with the replicated loop ...
+Using StratifiedGroupKFold to prevent subject overlap between folds
+SCGR 001/30 | train 5.73521 (con=5.65178, rec=0.08294, spec=0.00488)
+SCGR 002/30 | train 5.59485 (con=5.53137, rec=0.06314, spec=0.00343)
+SCGR 003/30 | train 5.52277 (con=5.46128, rec=0.06113, spec=0.00361)
+SCGR 004/30 | train 5.44934 (con=5.38851, rec=0.06045, spec=0.00376)
+SCGR 005/30 | train 5.40724 (con=5.34748, rec=0.05938, spec=0.00377)
+SCGR 006/30 | train 5.37361 (con=5.31454, rec=0.05869, spec=0.00384)
+SCGR 007/30 | train 5.33645 (con=5.27759, rec=0.05847, spec=0.00383)
+SCGR 008/30 | train 5.31519 (con=5.25674, rec=0.05806, spec=0.00388)
+SCGR 009/30 | train 5.29591 (con=5.23742, rec=0.05811, spec=0.00382)
+SCGR 010/30 | train 5.28771 (con=5.22967, rec=0.05765, spec=0.00388)
+SCGR 011/30 | train 5.26275 (con=5.20469, rec=0.05766, spec=0.00393)
+SCGR 012/30 | train 5.24757 (con=5.18955, rec=0.05764, spec=0.00388)
+SCGR 013/30 | train 5.24180 (con=5.18383, rec=0.05758, spec=0.00384)
+SCGR 014/30 | train 5.22132 (con=5.16345, rec=0.05748, spec=0.00391)
+SCGR 015/30 | train 5.22467 (con=5.16659, rec=0.05769, spec=0.00388)
+SCGR 016/30 | train 5.20760 (con=5.14998, rec=0.05723, spec=0.00387)
+SCGR 017/30 | train 5.19863 (con=5.14088, rec=0.05735, spec=0.00396)
+SCGR 018/30 | train 5.18590 (con=5.12839, rec=0.05712, spec=0.00388)
+SCGR 019/30 | train 5.17242 (con=5.11466, rec=0.05737, spec=0.00389)
+SCGR 020/30 | train 5.17145 (con=5.11402, rec=0.05705, spec=0.00387)
+SCGR 021/30 | train 5.16429 (con=5.10642, rec=0.05747, spec=0.00392)
+SCGR 022/30 | train 5.15509 (con=5.09752, rec=0.05719, spec=0.00389)
+SCGR 023/30 | train 5.14731 (con=5.08986, rec=0.05706, spec=0.00391)
+SCGR 024/30 | train 5.13454 (con=5.07725, rec=0.05690, spec=0.00388)
+SCGR 025/30 | train 5.13653 (con=5.07921, rec=0.05693, spec=0.00390)
+SCGR 026/30 | train 5.13088 (con=5.07368, rec=0.05682, spec=0.00379)
+SCGR 027/30 | train 5.12337 (con=5.06590, rec=0.05708, spec=0.00390)
+SCGR 028/30 | train 5.11315 (con=5.05586, rec=0.05690, spec=0.00387)
+SCGR 029/30 | train 5.11214 (con=5.05477, rec=0.05698, spec=0.00388)
+SCGR 030/30 | train 5.10610 (con=5.04861, rec=0.05709, spec=0.00390)
+    seed 42 fold 1: AUC 0.9385
+[check] AUC 0.9385 vs recorded 0.9385 -> OK
+[run ] seed42_GCN_PCC_control.json
+Using StratifiedGroupKFold to prevent subject overlap between folds
+    seed 42 fold 1: AUC 0.9409
+    seed 42 fold 2: AUC 0.9689
+    seed 42 fold 3: AUC 0.9465
+    seed 42 fold 4: AUC 0.9404
+    seed 42 fold 5: AUC 0.9449
+    seed 42 fold 6: AUC 0.9585
+[done] seed42_GCN_PCC_control.json in 8.8 min
+[run ] seed42_GCN_PCC_nopre_reg.json
+Using StratifiedGroupKFold to prevent subject overlap between folds
+    seed 42 fold 1: AUC 0.9392
+    seed 42 fold 2: AUC 0.9624
+    seed 42 fold 3: AUC 0.9611
+    seed 42 fold 4: AUC 0.9467
+    seed 42 fold 5: AUC 0.9457
+    seed 42 fold 6: AUC 0.9623
+[done] seed42_GCN_PCC_nopre_reg.json in 20.4 min
+[run ] seed42_GCN_PCC_pre_noreg.json (original train.py --alpha 0)
+[done] seed42_GCN_PCC_pre_noreg.json rc=0 in 27.6 min
+[run ] seed1_GCN_PCC_control.json
+Using StratifiedGroupKFold to prevent subject overlap between folds
+    seed 1 fold 1: AUC 0.9716
+    seed 1 fold 2: AUC 0.9746
+    seed 1 fold 3: AUC 0.9552
+    seed 1 fold 4: AUC 0.9476
+    seed 1 fold 5: AUC 0.9725
+    seed 1 fold 6: AUC 0.9256
+[done] seed1_GCN_PCC_control.json in 18.6 min
+[run ] seed1_GCN_PCC_nopre_reg.json
+Using StratifiedGroupKFold to prevent subject overlap between folds
+    seed 1 fold 1: AUC 0.9715
+    seed 1 fold 2: AUC 0.9662
+    seed 1 fold 3: AUC 0.9632
+    seed 1 fold 4: AUC 0.9446
+    seed 1 fold 5: AUC 0.9636
+    seed 1 fold 6: AUC 0.9427
+[done] seed1_GCN_PCC_nopre_reg.json in 16.3 min
+[run ] seed1_GCN_PCC_pre_noreg.json (original train.py --alpha 0)
+[done] seed1_GCN_PCC_pre_noreg.json rc=0 in 21.5 min
+[run ] seed2_GCN_PCC_control.json
+Using StratifiedGroupKFold to prevent subject overlap between folds
+    seed 2 fold 1: AUC 0.9679
+    seed 2 fold 2: AUC 0.9319
+    seed 2 fold 3: AUC 0.9672
+    seed 2 fold 4: AUC 0.9564
+    seed 2 fold 5: AUC 0.9410
+    seed 2 fold 6: AUC 0.9564
+[done] seed2_GCN_PCC_control.json in 8.9 min
+[run ] seed2_GCN_PCC_nopre_reg.json
+Using StratifiedGroupKFold to prevent subject overlap between folds
+    seed 2 fold 1: AUC 0.9163
+    seed 2 fold 2: AUC 0.9402
+    seed 2 fold 3: AUC 0.9663
+    seed 2 fold 4: AUC 0.9479
+    seed 2 fold 5: AUC 0.9500
+    seed 2 fold 6: AUC 0.9563
+[done] seed2_GCN_PCC_nopre_reg.json in 11.7 min
+[run ] seed2_GCN_PCC_pre_noreg.json (original train.py --alpha 0)
+[done] seed2_GCN_PCC_pre_noreg.json rc=0 in 14.1 min
+[run ] seed3_GCN_PCC_control.json
+Using StratifiedGroupKFold to prevent subject overlap between folds
+    seed 3 fold 1: AUC 0.9475
+    seed 3 fold 2: AUC 0.9394
+    seed 3 fold 3: AUC 0.9694
+    seed 3 fold 4: AUC 0.9524
+    seed 3 fold 5: AUC 0.9645
+    seed 3 fold 6: AUC 0.9614
+[done] seed3_GCN_PCC_control.json in 7.8 min
+[run ] seed3_GCN_PCC_nopre_reg.json
+Using StratifiedGroupKFold to prevent subject overlap between folds
+    seed 3 fold 1: AUC 0.9677
+    seed 3 fold 2: AUC 0.9561
+    seed 3 fold 3: AUC 0.9646
+    seed 3 fold 4: AUC 0.9496
+    seed 3 fold 5: AUC 0.9596
+    seed 3 fold 6: AUC 0.9635
+[done] seed3_GCN_PCC_nopre_reg.json in 15.0 min
+[run ] seed3_GCN_PCC_pre_noreg.json (original train.py --alpha 0)
+[done] seed3_GCN_PCC_pre_noreg.json rc=0 in 18.5 min
+[run ] seed4_GCN_PCC_control.json
+Using StratifiedGroupKFold to prevent subject overlap between folds
+    seed 4 fold 1: AUC 0.9632
+    seed 4 fold 2: AUC 0.9621
+    seed 4 fold 3: AUC 0.9560
+    seed 4 fold 4: AUC 0.9361
+    seed 4 fold 5: AUC 0.9598
+    seed 4 fold 6: AUC 0.9572
+[done] seed4_GCN_PCC_control.json in 9.7 min
+[run ] seed4_GCN_PCC_nopre_reg.json
+Using StratifiedGroupKFold to prevent subject overlap between folds
+    seed 4 fold 1: AUC 0.9694
+    seed 4 fold 2: AUC 0.9553
+    seed 4 fold 3: AUC 0.9521
+    seed 4 fold 4: AUC 0.9385
+    seed 4 fold 5: AUC 0.9488
+    seed 4 fold 6: AUC 0.9493
+[done] seed4_GCN_PCC_nopre_reg.json in 12.0 min
+[run ] seed4_GCN_PCC_pre_noreg.json (original train.py --alpha 0)
+[done] seed4_GCN_PCC_pre_noreg.json rc=0 in 16.1 min
+[all done]

@@ -1,0 +1,17 @@
+SCGR: Spectral-Contrastive Graph Refinement for EEG seizure detection
+Copyright 2026 Fouad Ridouane
+
+This product includes software derived from the Graph Contrastive Denoising (GCD) module,
+https://github.com/Quentin2022/Graph-Contrastive-Denoising-Module, licensed under the
+Apache License, Version 2.0 (Liu et al., Expert Systems with Applications 265 (2025) 126013).
+
+The files in SCGR_corrige_diagnostic/ (hyperparameters.py, models_GCN.py, models_GIN.py,
+models_GAT.py, pretraining.py, train.py, utils.py) were derived from the corresponding GCD files
+and modified: the GCD refinement module was replaced by SCGR (encoder-decoder with supervised
+contrastive, reconstruction and spectral-consistency objectives), the data loader was changed
+(group-aware folds, scaling fitted on training folds only, graph cleaning), and the GAT was made
+edge-aware. All other files in this repository are original work.
+
+article1_patientwise/run_gcd_official_B.py contains no GCD code: it imports the official GCD code
+from a separate, unmodified download (external/GCD-official/) and sets the fold assignment, random
+seed, data path and refined/raw switch in memory, as pre-registered.

@@ -1,0 +1,20 @@
+Learnable-refiner control, GCN PCC protocol B, 30 paired folds
+
+FULL       AUC 0.9477 +- 0.0122  acc 88.0
+RAW        AUC 0.8892 +- 0.0282  acc 80.1
+CONTROL    AUC 0.9546 +- 0.0130  acc 89.2
+NOPRE_REG  AUC 0.9540 +- 0.0120  acc 88.8
+PRE_NOREG  AUC 0.9540 +- 0.0117  acc 88.7
+
+H1 FULL - CONTROL: dAUC -0.0069, 95% CI [-0.0153, +0.0015], FULL higher in 6/30, t=-1.67, p(one-sided)=0.9476
+H1 verdict: INCONCLUSIVE
+H2 FULL - NOPRE_REG: dAUC -0.0063, 95% CI [-0.0180, +0.0053], higher in 4/30, p_Holm=0.2753
+H2 FULL - PRE_NOREG: dAUC -0.0063, 95% CI [-0.0133, +0.0006], higher in 4/30, p_Holm=0.1468
+
+Descriptive: each arm vs RAW
+  FULL       - RAW: +0.0585, won 30/30, p=9.82e-05
+  CONTROL    - RAW: +0.0654, won 30/30, p=3.08e-06
+  NOPRE_REG  - RAW: +0.0648, won 30/30, p=2.04e-05
+  PRE_NOREG  - RAW: +0.0648, won 30/30, p=3.94e-06
+  main effect pre-training -0.0035, regulariser -0.0034, interaction -0.0058
+  CONTROL fold-1 refined edges: PC1 variance 0.958 (FULL PCC: 0.945)

@@ -1,0 +1,21 @@
+% Generated from results_control_B/final_control_summary.txt (analyse_control_B.py, pre-registered)
+\begin{table*}[t]
+\centering
+\caption{Parameter-matched learnable-refiner control (GCN, PCC, protocol B, 30 paired folds;
+PREREGISTRATION\_B\_CONTROL). All refined arms use the same refiner architecture (477,080
+parameters). Full SCGR $-$ arm: mean AUC difference with 95\% CI from the corrected resampled
+$t$-test; H1 one-sided ($p_1$), H2 Holm-adjusted over the two secondary arms.}
+\label{tab:control}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Arm & SCGR pre-training & $\alpha\,\mathcal{L}_{\mathrm{SCGR}}$ & AUC (acc.) & $\Delta$ vs raw (won) & Full SCGR $-$ arm [95\% CI] & Full higher & $p$ \\
+\midrule
+Full SCGR & yes & 0.1 & 0.948 (88.0) & $+0.058$ (30/30) & -- & -- & -- \\
+No pre-training & no & 0.1 & 0.954 (88.8) & $+0.065$ (30/30) & $-0.006$ [$-0.018$, $+0.005$] & 4/30 & 0.275 \\
+No regulariser & yes & 0 & 0.954 (88.7) & $+0.065$ (30/30) & $-0.006$ [$-0.013$, $+0.001$] & 4/30 & 0.147 \\
+Control (classification only) & no & 0 & 0.955 (89.2) & $+0.065$ (30/30) & $-0.007$ [$-0.015$, $+0.002$] & 6/30 & $p_1=0.95$ \\
+Raw GCN & -- & -- & 0.889 (80.1) & -- & $+0.058$ & -- & -- \\
+\bottomrule
+\end{tabular}}
+\end{table*}

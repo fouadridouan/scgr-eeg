@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering
+\caption{SCGR versus GCD (PCC, GCN backbone). Each refinement is compared with the raw GCN of its
+own implementation. Protocol A: the authors' code on its own random ten-fold split (seed 42),
+fidelity check. Protocol B: 30 paired folds (5 seeds $\times$ 6 folds), identical for all columns;
+$p$: corrected resampled $t$-test. Values from \texttt{analyse\_gcd\_official\_B.py}.}
+\label{tab:gcd}
+\begin{tabular}{lccc}
+\toprule
+ & SCGR & GCD (authors' code) & GCD (re-implementation) \\
+\midrule
+\multicolumn{4}{l}{\textit{Protocol A (random windows), fidelity check; published: 81.9\% $\rightarrow$ 95.5\%}} \\
+Raw $\rightarrow$ refined accuracy & -- & 81.8\% $\rightarrow$ 95.3\% & -- \\
+Raw $\rightarrow$ refined AUC & -- & 0.898 $\rightarrow$ 0.990 & -- \\
+\midrule
+\multicolumn{4}{l}{\textit{Protocol B (seizure-grouped)}} \\
+Raw GCN AUC (acc.) & 0.889 (80.1) & 0.873 (79.4) & 0.897 (81.8) \\
+Refined AUC (acc.) & 0.948 (88.0) & 0.950 (88.5) & 0.890 (79.5) \\
+Gain $\Delta$AUC & +0.058 & +0.077 & $-$0.007 \\
+Folds with positive gain & 30/30 & 30/30 & 11/30 \\
+$p$ (gain $\neq 0$) & $<$0.001 & $<$0.001 & 0.659 \\
+\midrule
+\multicolumn{4}{l}{H2: gain(SCGR) $-$ gain(GCD, authors' code) $= -0.019$ [$-0.049$, $+0.011$], larger in 8/30 folds, $p = 0.21$} \\
+\multicolumn{4}{l}{H3: AUC(SCGR) $-$ AUC(GCD, authors' code) $= -0.002$, SCGR higher in 11/30 folds, $p = 0.74$} \\
+\multicolumn{4}{l}{Gain, authors' code $-$ re-implementation $= +0.084$, $p < 0.001$} \\
+\bottomrule
+\end{tabular}
+\end{table*}

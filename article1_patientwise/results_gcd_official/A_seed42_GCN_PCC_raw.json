@@ -1,0 +1,71 @@
+{
+ "code": "official GCD (Quentin2022/Graph-Contrastive-Denoising-Module, main)",
+ "protocol": "A",
+ "seed": 42,
+ "arm": "raw",
+ "gnn": "GCN",
+ "graph": "G_PCC",
+ "minutes": 3.9,
+ "folds": [
+  {
+   "auc": 0.9015716832860067,
+   "accuracy": 82.20937700706487,
+   "sensitivity": 78.67001254705144,
+   "specificity": 85.92105263157895
+  },
+  {
+   "auc": 0.8994487812123513,
+   "accuracy": 81.63134232498395,
+   "sensitivity": 78.35443037974683,
+   "specificity": 85.00651890482399
+  },
+  {
+   "auc": 0.8894301858893114,
+   "accuracy": 79.8330122029544,
+   "sensitivity": 76.04166666666666,
+   "specificity": 83.5234474017744
+  },
+  {
+   "auc": 0.8966808732598024,
+   "accuracy": 82.40205523442518,
+   "sensitivity": 81.36020151133502,
+   "specificity": 83.4862385321101
+  },
+  {
+   "auc": 0.9056171131610747,
+   "accuracy": 82.01669877970456,
+   "sensitivity": 82.65440210249672,
+   "specificity": 81.4070351758794
+  },
+  {
+   "auc": 0.9005497989714509,
+   "accuracy": 82.53050738599872,
+   "sensitivity": 78.96935933147631,
+   "specificity": 85.57806912991657
+  },
+  {
+   "auc": 0.8984326008462438,
+   "accuracy": 81.95247270391779,
+   "sensitivity": 82.86802030456852,
+   "specificity": 81.01430429128739
+  },
+  {
+   "auc": 0.9038318108614728,
+   "accuracy": 82.65895953757226,
+   "sensitivity": 78.18877551020408,
+   "specificity": 87.1927554980595
+  },
+  {
+   "auc": 0.8848638747263938,
+   "accuracy": 80.7840616966581,
+   "sensitivity": 77.44360902255639,
+   "specificity": 84.30079155672823
+  },
+  {
+   "auc": 0.896179901523413,
+   "accuracy": 82.26221079691517,
+   "sensitivity": 81.1704834605598,
+   "specificity": 83.37662337662337
+  }
+ ]
+}

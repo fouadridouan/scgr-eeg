@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\caption{Protocol B (seizure-grouped), MSC and PLV graphs, seeds 42, 1, 2, 3, 4 (30 paired folds per
+row; pre-registered extension). Mean AUC (accuracy, \%). $p_{\mathrm{Holm}}$: corrected repeated
+resampled $t$-test, Holm-adjusted over the six GNN--graph comparisons (separate family of six for
+the comparison with logistic regression).}
+\label{tab:confirm_ext}
+\begin{tabular}{llcccccccc}
+\toprule
+Graph & GNN & Raw & SCGR & $\Delta$AUC & Folds won & $p_{\mathrm{Holm}}$ & LogReg & $\Delta$AUC vs LogReg & $p_{\mathrm{Holm}}$ \\
+\midrule
+MSC & GCN & 0.885 (79.7) & 0.913 (83.0) & +0.028 & 28/30 & 0.051 & 0.920 & -0.007 & 1.000 \\
+ & GIN & 0.900 (81.9) & 0.916 (83.7) & +0.016 & 24/30 & 0.249 & 0.920 & -0.004 & 1.000 \\
+ & GAT & 0.906 (81.7) & 0.913 (82.8) & +0.007 & 19/30 & 0.338 & 0.920 & -0.007 & 1.000 \\
+\midrule
+PLV & GCN & 0.895 (80.8) & 0.933 (85.7) & +0.038 & 30/30 & 0.014 & 0.937 & -0.003 & 1.000 \\
+ & GIN & 0.902 (82.2) & 0.940 (86.8) & +0.037 & 30/30 & 0.016 & 0.937 & +0.003 & 1.000 \\
+ & GAT & 0.906 (81.7) & 0.936 (86.0) & +0.030 & 30/30 & 0.014 & 0.937 & -0.001 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table*}

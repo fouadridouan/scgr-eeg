@@ -1,0 +1,160 @@
+{
+  "config": {
+    "filepath": "article1_patientwise\\processed_data_seizure_groups.h5",
+    "gnn_type": "GCN",
+    "graph_type": "G_PLV",
+    "batch_size": 256,
+    "n_splits": 6,
+    "seed": 1,
+    "no_pretrain": true,
+    "pretraining_lr": 0.001,
+    "pretraining_epochs": 30,
+    "embeddings_layers": [
+      512,
+      256,
+      128
+    ],
+    "latent_dim": 64,
+    "projection_dim": 32,
+    "embeddings_dropout_rate": 0.5,
+    "pretraining_weight_decay": 0.0,
+    "lambda_con": 1.0,
+    "lambda_rec": 1.0,
+    "lambda_spec": 0.1,
+    "spectral_k": 5,
+    "temperature": 0.1,
+    "alpha": 0.1,
+    "graph_activation": "tanh",
+    "finetune_epochs": null,
+    "output": "article1_patientwise\\results_confirm_B\\seed1_GCN_PLV_raw.json",
+    "save_refiners": false,
+    "gat_edge_bias": false,
+    "neighbor_rate": null
+  },
+  "folds": {
+    "GCN": [
+      {
+        "loss": 0.43275968832072814,
+        "accuracy": 84.63747307968413,
+        "sensitivity_macro": 84.63747307968413,
+        "confusion_matrix": [
+          [
+            1167,
+            226
+          ],
+          [
+            202,
+            1191
+          ]
+        ],
+        "specificity_macro": 84.63747307968413,
+        "auc": 0.9285778703794844
+      },
+      {
+        "loss": 0.4449435912543513,
+        "accuracy": 83.15985130111524,
+        "sensitivity_macro": 83.15985130111524,
+        "confusion_matrix": [
+          [
+            1212,
+            133
+          ],
+          [
+            320,
+            1025
+          ]
+        ],
+        "specificity_macro": 83.15985130111524,
+        "auc": 0.9245676538466855
+      },
+      {
+        "loss": 0.5290952991009135,
+        "accuracy": 75.61168113654301,
+        "sensitivity_macro": 75.61168113654301,
+        "confusion_matrix": [
+          [
+            1052,
+            215
+          ],
+          [
+            403,
+            864
+          ]
+        ],
+        "specificity_macro": 75.61168113654301,
+        "auc": 0.8567142738784106
+      },
+      {
+        "loss": 0.49215826065309587,
+        "accuracy": 80.36290322580645,
+        "sensitivity_macro": 80.36290322580646,
+        "confusion_matrix": [
+          [
+            1053,
+            187
+          ],
+          [
+            300,
+            940
+          ]
+        ],
+        "specificity_macro": 80.36290322580646,
+        "auc": 0.8807157258064515
+      },
+      {
+        "loss": 0.44325284017467576,
+        "accuracy": 84.28686543110395,
+        "sensitivity_macro": 84.28686543110395,
+        "confusion_matrix": [
+          [
+            1006,
+            235
+          ],
+          [
+            155,
+            1086
+          ]
+        ],
+        "specificity_macro": 84.28686543110395,
+        "auc": 0.9309724618380463
+      },
+      {
+        "loss": 0.5521076107153724,
+        "accuracy": 78.8135593220339,
+        "sensitivity_macro": 78.8135593220339,
+        "confusion_matrix": [
+          [
+            962,
+            336
+          ],
+          [
+            214,
+            1084
+          ]
+        ],
+        "specificity_macro": 78.8135593220339,
+        "auc": 0.842384039923932
+      }
+    ]
+  },
+  "summary": {
+    "GCN": {
+      "accuracy": {
+        "mean": 81.14538891604776,
+        "std": 3.2350481732972662
+      },
+      "sensitivity_macro": {
+        "mean": 81.14538891604778,
+        "std": 3.2350481732972662
+      },
+      "specificity_macro": {
+        "mean": 81.14538891604778,
+        "std": 3.2350481732972662
+      },
+      "auc": {
+        "mean": 0.8939886709455017,
+        "std": 0.03588843219801692
+      }
+    }
+  }
+}

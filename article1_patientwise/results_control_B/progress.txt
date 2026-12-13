@@ -1,0 +1,94 @@
+[check] FULL seed 42 fold 1 with the replicated loop ...
+    seed 42 fold 1: AUC 0.9385
+[check] AUC 0.9385 vs recorded 0.9385 -> OK
+[run ] seed42_GCN_PCC_control.json
+    seed 42 fold 1: AUC 0.9409
+    seed 42 fold 2: AUC 0.9689
+    seed 42 fold 3: AUC 0.9465
+    seed 42 fold 4: AUC 0.9404
+    seed 42 fold 5: AUC 0.9449
+    seed 42 fold 6: AUC 0.9585
+[done] seed42_GCN_PCC_control.json in 8.8 min
+[run ] seed42_GCN_PCC_nopre_reg.json
+    seed 42 fold 1: AUC 0.9392
+    seed 42 fold 2: AUC 0.9624
+    seed 42 fold 3: AUC 0.9611
+    seed 42 fold 4: AUC 0.9467
+    seed 42 fold 5: AUC 0.9457
+    seed 42 fold 6: AUC 0.9623
+[done] seed42_GCN_PCC_nopre_reg.json in 20.4 min
+[run ] seed42_GCN_PCC_pre_noreg.json (original train.py --alpha 0)
+[done] seed42_GCN_PCC_pre_noreg.json rc=0 in 27.6 min
+[run ] seed1_GCN_PCC_control.json
+    seed 1 fold 1: AUC 0.9716
+    seed 1 fold 2: AUC 0.9746
+    seed 1 fold 3: AUC 0.9552
+    seed 1 fold 4: AUC 0.9476
+    seed 1 fold 5: AUC 0.9725
+    seed 1 fold 6: AUC 0.9256
+[done] seed1_GCN_PCC_control.json in 18.6 min
+[run ] seed1_GCN_PCC_nopre_reg.json
+    seed 1 fold 1: AUC 0.9715
+    seed 1 fold 2: AUC 0.9662
+    seed 1 fold 3: AUC 0.9632
+    seed 1 fold 4: AUC 0.9446
+    seed 1 fold 5: AUC 0.9636
+    seed 1 fold 6: AUC 0.9427
+[done] seed1_GCN_PCC_nopre_reg.json in 16.3 min
+[run ] seed1_GCN_PCC_pre_noreg.json (original train.py --alpha 0)
+[done] seed1_GCN_PCC_pre_noreg.json rc=0 in 21.5 min
+[run ] seed2_GCN_PCC_control.json
+    seed 2 fold 1: AUC 0.9679
+    seed 2 fold 2: AUC 0.9319
+    seed 2 fold 3: AUC 0.9672
+    seed 2 fold 4: AUC 0.9564
+    seed 2 fold 5: AUC 0.9410
+    seed 2 fold 6: AUC 0.9564
+[done] seed2_GCN_PCC_control.json in 8.9 min
+[run ] seed2_GCN_PCC_nopre_reg.json
+    seed 2 fold 1: AUC 0.9163
+    seed 2 fold 2: AUC 0.9402
+    seed 2 fold 3: AUC 0.9663
+    seed 2 fold 4: AUC 0.9479
+    seed 2 fold 5: AUC 0.9500
+    seed 2 fold 6: AUC 0.9563
+[done] seed2_GCN_PCC_nopre_reg.json in 11.7 min
+[run ] seed2_GCN_PCC_pre_noreg.json (original train.py --alpha 0)
+[done] seed2_GCN_PCC_pre_noreg.json rc=0 in 14.1 min
+[run ] seed3_GCN_PCC_control.json
+    seed 3 fold 1: AUC 0.9475
+    seed 3 fold 2: AUC 0.9394
+    seed 3 fold 3: AUC 0.9694
+    seed 3 fold 4: AUC 0.9524
+    seed 3 fold 5: AUC 0.9645
+    seed 3 fold 6: AUC 0.9614
+[done] seed3_GCN_PCC_control.json in 7.8 min
+[run ] seed3_GCN_PCC_nopre_reg.json
+    seed 3 fold 1: AUC 0.9677
+    seed 3 fold 2: AUC 0.9561
+    seed 3 fold 3: AUC 0.9646
+    seed 3 fold 4: AUC 0.9496
+    seed 3 fold 5: AUC 0.9596
+    seed 3 fold 6: AUC 0.9635
+[done] seed3_GCN_PCC_nopre_reg.json in 15.0 min
+[run ] seed3_GCN_PCC_pre_noreg.json (original train.py --alpha 0)
+[done] seed3_GCN_PCC_pre_noreg.json rc=0 in 18.5 min
+[run ] seed4_GCN_PCC_control.json
+    seed 4 fold 1: AUC 0.9632
+    seed 4 fold 2: AUC 0.9621
+    seed 4 fold 3: AUC 0.9560
+    seed 4 fold 4: AUC 0.9361
+    seed 4 fold 5: AUC 0.9598
+    seed 4 fold 6: AUC 0.9572
+[done] seed4_GCN_PCC_control.json in 9.7 min
+[run ] seed4_GCN_PCC_nopre_reg.json
+    seed 4 fold 1: AUC 0.9694
+    seed 4 fold 2: AUC 0.9553
+    seed 4 fold 3: AUC 0.9521
+    seed 4 fold 4: AUC 0.9385
+    seed 4 fold 5: AUC 0.9488
+    seed 4 fold 6: AUC 0.9493
+[done] seed4_GCN_PCC_nopre_reg.json in 12.0 min
+[run ] seed4_GCN_PCC_pre_noreg.json (original train.py --alpha 0)
+[done] seed4_GCN_PCC_pre_noreg.json rc=0 in 16.1 min
+[all done]

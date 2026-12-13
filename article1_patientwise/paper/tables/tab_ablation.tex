@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\caption{Ablation of the SCGR objectives (GCN, PCC, protocol B, 30 paired folds). $\Delta$AUC and
+folds are relative to full SCGR; $p_{\mathrm{Holm}}$ over the four variants.}
+\label{tab:ablation}
+\begin{tabular}{llcccc}
+\toprule
+Variant & Removed & AUC (acc.) & $\Delta$AUC & Folds higher & $p_{\mathrm{Holm}}$ \\
+\midrule
+Full SCGR & -- & 0.948 (88.0) & -- & -- & -- \\
+no\_con & contrastive & 0.958 (89.4) & +0.010 & 28/30 & 0.095 \\
+no\_rec & reconstruction & 0.948 (87.7) & +0.000 & 14/30 & 1.000 \\
+no\_spec & spectral & 0.948 (88.1) & -0.000 & 13/30 & 1.000 \\
+con\_only & rec.\ + spectral & 0.948 (87.9) & +0.000 & 15/30 & 1.000 \\
+Raw GCN & refinement & 0.889 (80.1) & -0.058 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,204 @@
+%% SCGR framework figure, v3 (TikZ, vector). Re-laid out 2026-12-13 from v2 so that no text
+%% leaves its box (wider branches, two-line labels). Same content as v2.
+%% Requires: \usepackage{amsmath,amssymb,tikz} \usetikzlibrary{arrows.meta}
+%% Canvas ~24.6 x 11 cm.
+\definecolor{cIn}{RGB}{232,240,250}
+\definecolor{cPre}{RGB}{225,240,252}
+\definecolor{cFine}{RGB}{230,245,228}
+\definecolor{cCon}{RGB}{236,247,232}
+\definecolor{cRec}{RGB}{253,240,226}
+\definecolor{cSpec}{RGB}{240,240,244}
+\definecolor{cEnc}{RGB}{170,205,235}
+\definecolor{cDec}{RGB}{245,200,160}
+\definecolor{cZ}{RGB}{200,185,230}
+\definecolor{cPreictal}{RGB}{31,119,180}
+\definecolor{cIctal}{RGB}{214,39,40}
+%% --- helpers -------------------------------------------------------------
+\providecommand{\scgrheat}{}
+\renewcommand{\scgrheat}[4]{%
+  \begin{scope}[shift={(#1,#2)}]
+  \foreach \hi in {0,...,7}{\foreach \hj in {0,...,7}{%
+    \pgfmathsetmacro{\hval}{\hi==\hj ? 1 : 0.85*cos(abs(\hi-\hj)*41+#4+9*mod(\hi+\hj,3))*(1-0.07*abs(\hi-\hj))}%
+    \pgfmathtruncatemacro{\hpct}{abs(\hval)*100}%
+    \pgfmathtruncatemacro{\hsgn}{\hval>=0}%
+    \ifnum\hsgn=1 \def\hcol{red!\hpct!white}\else\def\hcol{blue!\hpct!white}\fi
+    \fill[\hcol] ({\hi*#3/8},{#3-(\hj+1)*#3/8}) rectangle ++({#3/8},{#3/8});
+  }}%
+  \draw[gray!70!black] (0,0) rectangle (#3,#3);
+  \end{scope}}
+\providecommand{\scgrgraph}{}
+\renewcommand{\scgrgraph}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+  \draw[gray!60] (0,0) circle (#3);
+  \foreach \ga/\gb/\gc in {1/9/cIctal,2/7/cPreictal,3/12/cPreictal,4/14/cIctal,5/11/cPreictal,
+                          6/16/cIctal,8/13/cPreictal,10/15/cIctal,1/5/cPreictal,3/8/cIctal,
+                          7/12/cPreictal,11/16/cIctal}{%
+    \draw[\gc!75,line width=0.6pt] (\ga*22.5:#3) -- (\gb*22.5:#3);}
+  \foreach \gk in {1,...,16}{\fill[cPreictal!60!black] (\gk*22.5:#3) circle (1.6pt);}
+  \end{scope}}
+\providecommand{\scgrvec}{}
+\renewcommand{\scgrvec}[5]{%
+  \foreach \vk in {0,...,4}{\draw[fill=#5] (#1,{#2+\vk*#4/5}) rectangle ++(#3,{#4/5});}}
+%% -------------------------------------------------------------------------
+\begin{tikzpicture}[font=\sffamily\small, >={Stealth[length=2mm]}, line cap=round]
+\tikzset{panel/.style={draw=#1!60!black, rounded corners=4pt, line width=0.8pt},
+         sub/.style={draw=gray!60!black, rounded corners=3pt, line width=0.5pt},
+         flow/.style={->, line width=0.7pt},
+         lab/.style={font=\sffamily\footnotesize, align=center},
+         tiny/.style={font=\sffamily\scriptsize, align=center},
+         btitle/.style={font=\sffamily\bfseries\small}}
+
+%% ======================= panels and titles ===============================
+\fill[cIn]   (0,0.6) rectangle (5.2,10.2);    \draw[panel=blue]  (0,0.6) rectangle (5.2,10.2);
+\fill[cPre]  (5.6,0.6) rectangle (18.0,10.2);  \draw[panel=blue]  (5.6,0.6) rectangle (18.0,10.2);
+\fill[cFine] (18.4,0.6) rectangle (24.6,10.2); \draw[panel=green] (18.4,0.6) rectangle (24.6,10.2);
+\node[font=\sffamily\bfseries] at (2.6,10.65) {EEG connectivity input};
+\node[font=\sffamily\bfseries] at (11.8,10.65) {(A) SCGR pre-training \normalfont\small(training split of each fold only)};
+\node[font=\sffamily\bfseries] at (21.5,10.65) {(B) Joint fine-tuning with a GNN};
+
+%% ======================= input panel =====================================
+\draw[sub, fill=white] (0.25,7.3) rectangle (4.95,9.95);
+\node[lab] at (2.6,9.68) {16-channel bipolar scalp EEG};
+\foreach \sk/\sy/\sn in {1/9.15/1,2/8.75/2,3/8.35/3}{%
+  \draw[line width=0.4pt] plot[domain=1.3:4.7,samples=90,smooth]
+     (\x,{\sy+0.11*sin(\x*700+\sk*50)+0.06*sin(\x*1900+\sk*90)});
+  \node[lab,anchor=east] at (1.2,\sy) {Ch\,\sn};}
+\node at (3.0,8.08) {$\vdots$};
+\draw[line width=0.4pt] plot[domain=1.3:4.7,samples=90,smooth]
+     (\x,{7.55+0.11*sin(\x*650+20)+0.06*sin(\x*2100+40)});
+\node[lab,anchor=east] at (1.2,7.55) {Ch\,16};
+
+\draw[flow] (2.6,7.3) -- (2.6,6.95);
+\draw[sub, fill=white] (0.25,5.75) rectangle (4.95,6.95);
+\node[lab] at (2.6,6.7) {Functional connectivity};
+\foreach \mx/\mn/\mc in {0.45/PCC/cEnc,1.95/MSC/cCon,3.45/PLV/cZ}{%
+  \draw[sub, fill=\mc] (\mx,5.88) rectangle ++(1.3,0.55); \node[lab] at (\mx+0.65,6.155) {\mn};}
+
+\draw[flow] (2.6,5.75) -- (2.6,5.4);
+\node[lab] at (2.6,5.15) {Connectivity matrix $A\in\mathbb{R}^{16\times16}$};
+\scgrheat{0.45}{2.95}{1.9}{0}
+\scgrgraph{3.75}{3.9}{0.85}
+\node[lab] at (1.4,2.7) {matrix};
+\node[lab] at (3.75,2.7) {graph};
+\draw[sub, dashed, fill=white] (0.25,0.85) rectangle (4.95,2.25);
+\node[lab, text width=4.2cm] at (2.6,1.55) {$A$ may contain redundant, unstable or task-irrelevant connections};
+
+%% ======================= (A) encoding row ===============================
+\draw[sub, fill=white] (5.85,7.55) rectangle (17.75,9.95);
+\node[btitle, anchor=west, text=blue!50!black] at (5.95,9.7) {Encoding};
+\scgrheat{6.05}{7.95}{1.3}{0}
+\node[lab] at (6.7,7.75) {$A$};
+\draw[flow] (7.45,8.6) -- (7.9,8.6);
+\draw[sub, fill=cIn] (7.9,8.2) rectangle (9.95,9.0);
+\node[lab] at (8.925,8.6) {upper-triangle\\[-2pt] vectorisation};
+\node[lab] at (8.925,7.85) {$e=\mathrm{vec}_u(A)\in\mathbb{R}^{120}$};
+\draw[flow] (9.95,8.6) -- (10.35,8.6);
+\scgrvec{10.35}{7.85}{0.3}{1.5}{cEnc!40}
+\draw[flow] (10.65,8.6) -- (11.05,8.6);
+\draw[fill=cEnc, draw=blue!50!black, line width=0.6pt] (11.05,7.7) -- (13.35,8.1) -- (13.35,9.1) -- (11.05,9.5) -- cycle;
+\node[lab] at (12.2,8.85) {\textbf{Encoder} $f_\theta$};
+\node[tiny] at (12.2,8.35) {120-512-256-128-64};
+\draw[flow] (13.35,8.6) -- (13.75,8.6);
+\scgrvec{13.75}{8.0}{0.3}{1.2}{cZ}
+\node[lab, anchor=west] at (14.15,8.6) {latent $z\in\mathbb{R}^{d_z}$, $d_z=64$};
+
+% z feeds the contrastive and reconstruction branches
+\draw[line width=0.7pt] (13.9,8.0) -- (13.9,7.35) -- (7.75,7.35);
+\draw[flow] (7.75,7.35) -- (7.75,7.1);
+\draw[flow] (10.75,7.35) -- (10.75,7.1);
+
+%% ======================= (A) three branches =============================
+% -- supervised contrastive  [5.85, 9.65]
+\draw[sub, fill=cCon] (5.85,3.55) rectangle (9.65,7.1);
+\node[btitle] at (7.75,6.8) {Supervised contrastive};
+\node[lab] at (7.75,6.25) {projection $u$ (64$\to$32)\\[-1pt] temperature $\tau=0.1$};
+\draw[->, gray] (6.15,4.4) -- (8.1,4.4) node[above, tiny, text=black] {$u_1$};
+\draw[->, gray] (6.15,4.4) -- (6.15,5.85) node[below right, tiny, text=black] {$u_2$};
+\foreach \px/\py in {6.6/5.25,6.8/5.5,6.5/5.5,6.9/5.2,6.7/5.65,6.55/5.05,7.0/5.45,6.8/4.98}{%
+  \fill[cPreictal] (\px,\py) circle (2pt);}
+\foreach \px/\py in {7.35/4.7,7.6/4.9,7.45/4.55,7.75/4.68,7.3/4.95,7.65/4.52,7.8/5.0,7.5/4.78}{%
+  \fill[cIctal] (\px,\py) ++(0,0.07) -- ++(-0.065,-0.11) -- ++(0.13,0) -- cycle;}
+\fill[cPreictal] (8.35,5.55) circle (2pt); \node[tiny, anchor=west] at (8.45,5.55) {preictal};
+\fill[cIctal] (8.35,5.2) ++(0,0.07) -- ++(-0.065,-0.11) -- ++(0.13,0) -- cycle;
+\node[tiny, anchor=west] at (8.45,5.18) {ictal};
+\node[lab] at (7.75,3.95) {intra-class compactness,\\[-2pt] inter-class separability};
+
+% -- reconstruction  [9.85, 13.85]
+\draw[sub, fill=cRec] (9.85,3.55) rectangle (13.85,7.1);
+\node[btitle] at (11.85,6.8) {Graph reconstruction};
+\node[lab] at (11.85,6.35) {$\hat A=\mathrm{vec}_u^{-1}(\hat e)$};
+\draw[fill=cDec, draw=orange!60!black, line width=0.6pt] (10.0,5.25) -- (11.5,4.85) -- (11.5,6.0) -- (10.0,5.6) -- cycle;
+\node[lab] at (10.8,5.42) {\textbf{Decoder}\\[-2pt] {\scriptsize $g_\phi$, tanh}};
+\draw[flow] (11.5,5.42) -- (11.95,5.42);
+\scgrvec{11.95}{4.85}{0.25}{1.2}{cDec!50}
+\node[lab] at (12.075,4.62) {$\hat e$};
+\draw[flow] (12.2,5.42) -- (12.45,5.42);
+\scgrheat{12.45}{4.85}{1.2}{25}
+\node[lab] at (13.05,4.62) {$\hat A$};
+\node[lab] at (11.85,4.17) {$\mathcal{L}_{\mathrm{rec}}=\frac{1}{d}\lVert e-\hat e\rVert_2^2$};
+\node[lab] at (11.85,3.78) {keeps $\hat A$ close to $A$};
+
+% -- spectral consistency  [14.05, 17.75]
+\draw[sub, fill=cSpec] (14.05,3.55) rectangle (17.75,7.1);
+\node[btitle] at (15.9,6.8) {Spectral consistency};
+\node[lab] at (15.9,6.38) {normalised Laplacians};
+\node[lab] at (15.9,5.92) {$|A|\rightarrow L_A\rightarrow \lambda^{A}_{2:K+1}$};
+\node[lab] at (15.9,5.42) {$|\hat A|\rightarrow L_{\hat A}\rightarrow \lambda^{\hat A}_{2:K+1}$};
+\node[lab] at (15.9,4.72) {$\mathcal{L}_{\mathrm{spec}}=\frac{1}{K}\sum_{k}(\lambda_k^{A}-\lambda_k^{\hat A})^2$};
+\node[lab] at (15.9,3.95) {$K=5$; preserves global\\[-2pt] graph organisation};
+\draw[flow] (13.65,5.42) -- (14.05,5.42);
+
+%% ======================= (A) objective ==================================
+\draw[sub, fill=white, line width=0.7pt] (5.85,0.85) rectangle (17.75,2.75);
+\node[btitle] at (11.8,2.42) {SCGR objective};
+\node at (11.8,1.78) {$\mathcal{L}_{\mathrm{SCGR}}=\lambda_{\mathrm{con}}\mathcal{L}_{\mathrm{con}}+\lambda_{\mathrm{rec}}\mathcal{L}_{\mathrm{rec}}+\lambda_{\mathrm{spec}}\mathcal{L}_{\mathrm{spec}}$};
+\node[lab] at (11.8,1.17) {$\lambda_{\mathrm{con}}=\lambda_{\mathrm{rec}}=1,\ \lambda_{\mathrm{spec}}=0.1$; \ 30 epochs; updates $\theta,\phi$};
+\foreach \ox in {7.75,11.85,15.9}{\draw[flow] (\ox,3.55) -- (\ox,2.75);}
+
+%% ======================= arrows between panels ==========================
+\draw[flow, line width=1pt] (5.2,8.6) -- (5.6,8.6);
+\draw[flow, line width=1pt] (18.0,8.6) -- (18.4,8.6);
+
+%% ======================= (B) fine-tuning ================================
+\draw[sub, fill=white] (18.65,7.35) rectangle (24.35,9.95);
+\node[lab] at (21.5,9.68) {$\hat A=\mathrm{SCGR}_{\theta,\phi}(A)$ \ and node features $X$};
+\scgrheat{18.85}{7.6}{1.3}{25}
+\node[tiny] at (19.5,9.12) {$\hat A$};
+\scgrgraph{21.2}{8.25}{0.65}
+\foreach \xi in {0,...,4}{\foreach \xj in {0,...,4}{%
+  \pgfmathtruncatemacro{\xc}{25+15*mod(\xi*3+\xj*7,5)}
+  \fill[cZ!\xc!white] ({22.55+\xi*0.27},{7.6+\xj*0.27}) rectangle ++(0.27,0.27);}}
+\draw[gray!70!black] (22.55,7.6) rectangle (23.9,8.95);
+\node[tiny] at (23.225,9.15) {$X\in\mathbb{R}^{16\times10}$};
+
+\draw[flow] (21.5,7.35) -- (21.5,7.0);
+\draw[sub, fill=cFine!70!green!30] (18.95,6.15) rectangle (24.05,7.0);
+\node[lab] at (21.5,6.575) {\textbf{Downstream GNN} $\psi$\\[-1pt] GCN / GIN / edge-aware GAT};
+
+\draw[flow] (20.3,6.15) -- (20.3,5.85);
+\draw[sub, fill=white] (18.95,4.05) rectangle (21.65,5.85);
+\node[lab] at (20.3,5.58) {prediction $\hat y$};
+\fill[cPreictal] (19.45,4.5) rectangle ++(0.55,0.8);
+\fill[cIctal]    (20.6,4.5) rectangle ++(0.55,0.3);
+\draw[gray] (19.25,4.5) -- (21.35,4.5);
+\node[tiny] at (19.725,4.28) {preictal};
+\node[tiny] at (20.875,4.28) {ictal};
+
+\draw[sub, fill=white] (22.2,5.4) rectangle (24.05,5.85);
+\node[lab] at (23.125,5.625) {label $y$};
+\draw[flow] (23.125,5.4) -- (23.125,5.15);
+\draw[sub, fill=cIctal!15] (22.2,4.4) rectangle (24.05,5.15);
+\node[lab] at (23.125,4.775) {$\mathcal{L}_{\mathrm{cls}}(\hat y,y)$};
+\draw[flow] (21.65,4.775) -- (22.2,4.775);
+
+\draw[flow] (23.125,4.4) -- (23.125,3.55);
+\draw[sub, dashed, fill=white] (18.95,2.5) rectangle (24.05,3.55);
+\node at (21.5,3.15) {$\mathcal{L}_{\mathrm{total}}=\mathcal{L}_{\mathrm{cls}}+\alpha\,\mathcal{L}_{\mathrm{SCGR}}$};
+\node[lab] at (21.5,2.72) {$\alpha=0.1$; 50 epochs};
+\draw[flow] (20.15,2.5) -- (20.15,2.15);
+\draw[flow] (22.85,2.5) -- (22.85,2.15);
+\draw[sub, fill=cEnc!50] (18.95,0.9) rectangle (21.35,2.15);
+\node[lab] at (20.15,1.525) {update SCGR\\ $\theta,\phi$};
+\draw[sub, fill=cFine!70!green!30] (21.65,0.9) rectangle (24.05,2.15);
+\node[lab] at (22.85,1.525) {update GNN\\ $\psi$};
+\end{tikzpicture}

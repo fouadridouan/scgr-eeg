@@ -1,0 +1,15 @@
+Official GCD code under protocol B (GCN, PCC)
+
+Fidelity check (official split, KFold 10, seed 42): raw acc 81.8% AUC 0.8977 -> GCD acc 95.3% AUC 0.9898   (published: 81.9% -> 95.5%)
+
+Protocol B, 30 paired folds
+  RAW_OFF  AUC 0.8727 +- 0.0229  acc 79.4
+  GCD_OFF  AUC 0.9499 +- 0.0148  acc 88.5
+
+H1 gain of official GCD: +0.0772, 95% CI [+0.0508, +0.1036], positive in 30/30, t=5.97, p=1.73e-06
+H1 verdict: SIGNIFICANT GAIN (official GCD retains a gain under protocol B)
+
+H2 gain(SCGR) - gain(GCD_OFF): -0.0187, 95% CI [-0.0488, +0.0114], larger in 8/30, t=-1.27, p=0.2131   (gain SCGR +0.0585)
+
+H3 (descriptive) SCGR(GCN) - GCD_OFF absolute AUC: -0.0022, SCGR higher in 11/30, p=0.7426
+    gain of GCD re-implementation -0.0068 vs official +0.0772; official - re-implementation gain: +0.0840, p=0.0006635

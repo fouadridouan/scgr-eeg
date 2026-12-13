@@ -1,0 +1,47 @@
+{
+ "code": "official GCD (Quentin2022/Graph-Contrastive-Denoising-Module, main)",
+ "protocol": "B",
+ "seed": 3,
+ "arm": "gcd",
+ "gnn": "GCN",
+ "graph": "G_PCC",
+ "minutes": 33.0,
+ "folds": [
+  {
+   "auc": 0.9565693831997113,
+   "accuracy": 89.01363271852446,
+   "sensitivity": 88.05132317562149,
+   "specificity": 89.97594226142742
+  },
+  {
+   "auc": 0.9484317805996128,
+   "accuracy": 87.87878787878788,
+   "sensitivity": 81.19658119658119,
+   "specificity": 94.56099456099456
+  },
+  {
+   "auc": 0.9564396580713598,
+   "accuracy": 89.54933954933955,
+   "sensitivity": 92.92929292929293,
+   "specificity": 86.16938616938616
+  },
+  {
+   "auc": 0.9090060327492101,
+   "accuracy": 84.0909090909091,
+   "sensitivity": 92.91217257318952,
+   "specificity": 75.26964560862865
+  },
+  {
+   "auc": 0.9492692982537121,
+   "accuracy": 87.06705969049374,
+   "sensitivity": 91.45173176123802,
+   "specificity": 82.68238761974945
+  },
+  {
+   "auc": 0.9658459117732328,
+   "accuracy": 90.59633027522936,
+   "sensitivity": 91.74311926605505,
+   "specificity": 89.44954128440367
+  }
+ ]
+}

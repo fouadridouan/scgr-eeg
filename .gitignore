@@ -1,0 +1,10 @@
+# data (not redistributed)
+*.h5
+*.edf
+*.npz
+# logs and caches
+*.log
+logs/
+__pycache__/
+*.pyc
+.venv/
